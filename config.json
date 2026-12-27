@@ -44,11 +44,11 @@
       }
     ]
   },
-  "certificates": {
+  "projects": {
     "enabled": true,
     "badge": "Soon",
-    "emptyTitle": "Certificates",
-    "emptyMessage": "Certifications are currently empty and will be updated as credentials become available.",
+    "emptyTitle": "Projects",
+    "emptyMessage": "Projects are currently empty and will be updated soon.",
     "items": []
   },
   "githubSync": {

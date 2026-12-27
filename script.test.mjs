@@ -46,6 +46,12 @@ test('config.json is valid JSON and normalizes cleanly for alyachan000 and masha
   const recommended = normalized.repositories.filter((r) => r.isRecommended).map((r) => r.name);
   assert.deepEqual(recommended, ['fsm', 'ratelimiter']);
   assert.deepEqual(normalized.githubSync.recommendedRepos, ['fsm', 'ratelimiter']);
+
+  assert.equal(normalized.site.defaultTab, 'repositories');
+  assert.equal(normalized.projects.enabled, true);
+  assert.equal(normalized.projects.emptyTitle, 'Projects');
+  assert.deepEqual(normalized.projects.items, []);
+  assert.equal(normalizeConfig({ site: { defaultTab: 'projects' } }).site.defaultTab, 'projects');
 });
 
 test('excluded repositories (robotics, alyachan000.github.io, bacondev123.github.io) are filtered out', () => {

@@ -46,11 +46,11 @@ export const DEFAULT_CONFIG = {
       },
     ],
   },
-  certificates: {
+  projects: {
     enabled: true,
     badge: 'Soon',
-    emptyTitle: 'Certificates',
-    emptyMessage: 'Certifications are currently empty and will be updated as credentials become available.',
+    emptyTitle: 'Projects',
+    emptyMessage: 'Projects are currently empty and will be updated soon.',
     items: [],
   },
   githubSync: {
@@ -257,16 +257,16 @@ export function normalizeConfig(raw) {
     ? src.profile.accounts
     : DEFAULT_CONFIG.profile.accounts;
 
-  const defaultTab = src.site?.defaultTab === 'certificates' ? 'certificates' : 'repositories';
+  const defaultTab = src.site?.defaultTab === 'projects' ? 'projects' : 'repositories';
 
   return {
     site: { ...DEFAULT_CONFIG.site, ...(src.site || {}), defaultTab },
     theme: { ...DEFAULT_CONFIG.theme, ...(src.theme || {}) },
     profile: { ...DEFAULT_CONFIG.profile, ...(src.profile || {}), accounts },
-    certificates: {
-      ...DEFAULT_CONFIG.certificates,
-      ...(src.certificates || {}),
-      items: Array.isArray(src.certificates?.items) ? src.certificates.items : DEFAULT_CONFIG.certificates.items,
+    projects: {
+      ...DEFAULT_CONFIG.projects,
+      ...(src.projects || {}),
+      items: Array.isArray(src.projects?.items) ? src.projects.items : DEFAULT_CONFIG.projects.items,
     },
     githubSync: {
       ...DEFAULT_CONFIG.githubSync,
@@ -594,18 +594,18 @@ function renderReposOutputMarkup() {
   `;
 }
 
-function renderCertificatesView() {
-  const certs = state.config.certificates;
-  const items = certs.items || [];
+function renderProjectsView() {
+  const projects = state.config.projects;
+  const items = projects.items || [];
 
   if (items.length === 0) {
     return `
       <div class="empty-box">
-        <div class="empty-icon">📜</div>
-        ${certs.badge ? `<span class="badge-tag soon" style="display: inline-block; margin-bottom: 0.5rem;">${escapeHtml(certs.badge)}</span>` : ''}
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a;">${escapeHtml(certs.emptyTitle)}</h2>
+        <div class="empty-icon">🚀</div>
+        ${projects.badge ? `<span class="badge-tag soon" style="display: inline-block; margin-bottom: 0.5rem;">${escapeHtml(projects.badge)}</span>` : ''}
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a;">${escapeHtml(projects.emptyTitle)}</h2>
         <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.6;">
-          ${escapeHtml(certs.emptyMessage)}
+          ${escapeHtml(projects.emptyMessage)}
         </p>
       </div>
     `;
@@ -617,12 +617,12 @@ function renderCertificatesView() {
         <article class="repo-card">
           <div class="card-body">
             <div>
-              <h2 class="card-title-link">${escapeHtml(item.title || 'Certificate')}</h2>
-              <p class="card-description">${escapeHtml(item.issuer || '')}${item.date ? ` • ${escapeHtml(item.date)}` : ''}</p>
+              <h2 class="card-title-link">${escapeHtml(item.title || 'Project')}</h2>
+              <p class="card-description">${escapeHtml(item.description || '')}</p>
             </div>
             ${item.url ? `
               <div class="card-footer">
-                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Verify credential</a>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">View project</a>
               </div>
             ` : ''}
           </div>
@@ -636,7 +636,7 @@ function render() {
   const app = document.getElementById('app');
   if (!app) return;
 
-  const { site, profile, certificates } = state.config;
+  const { site, profile, projects } = state.config;
   const accounts = profile.accounts || [];
   const availableLangs = getAvailableLanguages(state.repos);
   const repoCount = state.repos.length;
@@ -676,13 +676,13 @@ function render() {
 
     <main class="container" style="flex: 1; padding-bottom: 4rem;">
       <nav class="nav-tabs" aria-label="Portal Navigation">
-        ${certificates.enabled !== false ? `
-          <button type="button" class="tab-btn ${state.activeTab === 'certificates' ? 'active' : ''}" onclick="window.switchTab('certificates')">
-            <span>📜</span>
-            <span>Certificates</span>
-            ${certificates.items.length > 0
-              ? `<span class="badge-tag count">${certificates.items.length}</span>`
-              : `<span class="badge-tag soon">${escapeHtml(certificates.badge || 'Soon')}</span>`
+        ${projects.enabled !== false ? `
+          <button type="button" class="tab-btn ${state.activeTab === 'projects' ? 'active' : ''}" onclick="window.switchTab('projects')">
+            <span>🚀</span>
+            <span>Projects</span>
+            ${projects.items.length > 0
+              ? `<span class="badge-tag count">${projects.items.length}</span>`
+              : `<span class="badge-tag soon">${escapeHtml(projects.badge || 'Soon')}</span>`
             }
           </button>
         ` : ''}
@@ -762,7 +762,7 @@ function render() {
         <div id="repos-output">
           ${renderReposOutputMarkup()}
         </div>
-      ` : renderCertificatesView()}
+      ` : renderProjectsView()}
     </main>
 
     <footer class="portal-footer">

@@ -1,6 +1,6 @@
 # Configuration Guide (`config.json`)
 
-Use `config.json` at the project root to control all website content, theme colors, GitHub sync rules, certificates, and repository cards without editing code.
+Use `config.json` at the project root to control all website content, theme colors, GitHub sync rules, projects, and repository cards without editing code.
 
 > **Important:** Standard JSON does **not** allow `//` or `/* ... */` comments or trailing commas. Keep `config.json` valid JSON.
 
@@ -37,17 +37,16 @@ When adding a repository under `"repositories"`, copy a template block and updat
 
 ## 2. Other Sections in `config.json`
 
-- **`"site"`**: Edit `"title"`, `"description"`, `"copyrightName"`, `"footerText"`, and `"defaultTab"` (`"repositories"` or `"certificates"`).
+- **`"site"`**: Edit `"title"`, `"description"`, `"copyrightName"`, `"footerText"`, and `"defaultTab"` (`"repositories"` or `"projects"`).
 - **`"theme"`**: Customize CSS colors (`"primaryColor"`, `"primaryHover"`, `"textMain"`, `"textMuted"`, background gradient stops, `"cardBg"`, `"borderLight"`), `"cardRadius"`, and `"fontFamily"`.
 - **`"profile"`**: Change `"name"`, `"handle"`, `"avatarPath"` (stored in `public/assets/profile/`), `"fallbackAvatarUrl"`, `"showOnlineBadge"`, and the `"accounts"` array (`"id"`, `"username"`, `"label"`, `"icon"`, `"url"`, `"variant"`).
 - **`"languageColors"`**: Map language names (case-sensitive, e.g. `"Luau": "#00A2FF"`) to hex badge colors.
-- **`"certificates"`**: Toggle `"enabled"`, customize `"emptyTitle"` / `"emptyMessage"`, or add items to `"items"`:
+- **`"projects"`**: Toggle `"enabled"`, customize `"badge"`, `"emptyTitle"` / `"emptyMessage"`, or add items to `"items"`:
   ```json
   {
-    "title": "Certificate Title",
-    "issuer": "Issuing Organization",
-    "date": "2026",
-    "url": "https://example.com/verify"
+    "title": "Project Title",
+    "description": "Short project summary",
+    "url": "https://example.com"
   }
   ```
 
